@@ -3843,3 +3843,6 @@ body{padding-bottom:0 !important}
 .muse-card-name{font-size:clamp(10px,1.65vw,21px)}
 .muse-card-files{font-size:clamp(9px,1vw,12.5px)}
 @media (max-width:1024px){.muse-card.c7{display:none}}
+
+/* Muse hero buttons centered */
+.muse-actions{display:flex !important;justify-content:center !important;flex-wrap:wrap}
