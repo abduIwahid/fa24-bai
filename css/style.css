@@ -3600,3 +3600,36 @@ body{zoom:1 !important}
 }
 @media (min-width:1600px){.container{max-width:1340px}}
 img,svg,video{max-width:100%}
+
+/* Header buttons: hover depth effect */
+.header .menu-item,
+.header .theme-toggle-btn,
+.header .notice-toggle-btn,
+.header .hamburger-btn{
+    transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s ease,
+               box-shadow .25s ease,color .25s ease !important;
+    border-radius:999px !important;
+}
+.header .menu-item:hover,
+.header .theme-toggle-btn:hover,
+.header .notice-toggle-btn:hover,
+.header .hamburger-btn:hover{
+    transform:translateY(-2px);
+    background:rgba(0,71,65,.08) !important;
+    box-shadow:0 10px 20px rgba(0,71,65,.20) !important;
+    color:var(--accent) !important;
+}
+.header .menu-item:active,
+.header .theme-toggle-btn:active,
+.header .notice-toggle-btn:active,
+.header .hamburger-btn:active{
+    transform:translateY(0);
+    box-shadow:0 3px 8px rgba(0,71,65,.16) !important;
+}
+[data-theme="dark"] .header .menu-item:hover,
+[data-theme="dark"] .header .theme-toggle-btn:hover,
+[data-theme="dark"] .header .notice-toggle-btn:hover,
+[data-theme="dark"] .header .hamburger-btn:hover{
+    background:rgba(127,200,188,.14) !important;
+    box-shadow:0 10px 20px rgba(0,0,0,.45) !important;
+}
