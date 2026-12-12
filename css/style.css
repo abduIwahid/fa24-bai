@@ -3846,3 +3846,48 @@ body{padding-bottom:0 !important}
 
 /* Muse hero buttons centered */
 .muse-actions{display:flex !important;justify-content:center !important;flex-wrap:wrap}
+
+/* ===== Courses page: Flow Rows (Preview 1, Wadi final 2026-12-12) ===== */
+.courses-grid .course-card{
+    background:transparent !important;border:none !important;box-shadow:none !important;
+    border-radius:0 !important;padding:6px 0 14px !important;
+}
+.courses-grid .course-card:hover{transform:none !important;box-shadow:none !important}
+.courses-grid .course-header{
+    border-bottom:2px solid rgba(0,71,65,.35);padding-bottom:12px;margin-bottom:2px;
+}
+.courses-grid .course-info h2{
+    font-family:Fraunces,serif;font-weight:800;font-size:clamp(21px,2.4vw,26px);
+    color:var(--accent,#004741);display:flex;align-items:center;gap:12px;
+}
+.courses-grid .course-info h2::before{
+    content:"";width:13px;height:13px;border-radius:50%;flex:none;background:#0a6b5e;
+}
+.courses-grid .course-card:nth-child(1) .course-info h2::before{background:#c98a2d}
+.courses-grid .course-card:nth-child(2) .course-info h2::before{background:#8a1538}
+.courses-grid .course-card:nth-child(3) .course-info h2::before{background:#1d4e6b}
+.courses-grid .course-card:nth-child(4) .course-info h2::before{background:#0a6b5e}
+.courses-grid .course-card:nth-child(5) .course-info h2::before{background:#3f6212}
+.courses-grid .course-card:nth-child(6) .course-info h2::before{background:#5b3a8e}
+.courses-grid .course-code{font-size:12.5px;font-weight:700;color:var(--flow-muted,#5d6f68);margin-top:5px;padding-left:25px}
+.courses-grid .resource-item{
+    background:transparent !important;border:none !important;box-shadow:none !important;
+    border-bottom:1px solid rgba(0,71,65,.14) !important;border-radius:0 !important;
+    padding:15px 4px !important;
+    transition:background .2s ease,padding-left .25s cubic-bezier(.22,1,.36,1) !important;
+}
+.courses-grid .resource-item:hover{
+    background:rgba(0,71,65,.05) !important;padding-left:12px !important;transform:none !important;
+}
+.courses-grid .resource-name{font-weight:700}
+.courses-grid .course-card > .action-btn{
+    background:transparent !important;color:#c98a2d !important;text-align:left !important;
+    padding:14px 4px 4px !important;font-weight:800 !important;box-shadow:none !important;
+    width:auto !important;
+}
+.courses-grid .course-card > .action-btn:hover{
+    transform:translateX(4px);box-shadow:none !important;color:#9a6414 !important;
+}
+[data-theme="dark"] .courses-grid .course-header{border-bottom-color:rgba(231,240,236,.3)}
+[data-theme="dark"] .courses-grid .resource-item{border-bottom-color:rgba(231,240,236,.14) !important}
+[data-theme="dark"] .courses-grid .resource-item:hover{background:rgba(127,200,188,.08) !important}
