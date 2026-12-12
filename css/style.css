@@ -3891,3 +3891,12 @@ body{padding-bottom:0 !important}
 [data-theme="dark"] .courses-grid .course-header{border-bottom-color:rgba(231,240,236,.3)}
 [data-theme="dark"] .courses-grid .resource-item{border-bottom-color:rgba(231,240,236,.14) !important}
 [data-theme="dark"] .courses-grid .resource-item:hover{background:rgba(127,200,188,.08) !important}
+
+/* Footer credit name */
+.footer-credit{
+    font-family:Fraunces,serif;font-weight:800;font-size:16px;
+    color:#f3d9a4 !important;text-decoration:none;
+    border-bottom:1px dotted rgba(243,217,164,.6);
+    transition:color .2s ease,border-color .2s ease;
+}
+.footer-credit:hover{color:#fff !important;border-bottom-color:#fff}
