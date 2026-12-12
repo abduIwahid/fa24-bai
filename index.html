@@ -42,7 +42,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=54">
+    <link rel="stylesheet" href="css/style.css?v=55">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <meta name="google-site-verification" content="V9W5eQmNGsddSR0k1tUxfbeawcnBWbiBXadOwRLmBoE" />
 </head>
@@ -175,53 +175,70 @@
 
         <!-- Landing Page View (Home) -->
         <section id="landingSection" class="view-section">
-            <div class="landing-hero">
-              <div class="hero-text">
-                <div class="hero-badge">
+            <div class="muse-hero">
+                <div class="hero-badge muse-eyebrow">
                     <i class="bi bi-mortarboard-fill"></i> FA24-BAI Academic Portal
                 </div>
-                <h2 class="hero-title">Study Hub - FA24 BAI</h2>
-                <p class="hero-desc">
-                    Access course syllabi, lab manuals, CDFs, and lecture materials for the 5th Semester Artificial Intelligence cohort, powered by an integrated AI study companion.
-                </p>
-                <div class="landing-search-bar-wrap">
+                <h2 class="muse-title">One hub.<br><em>Every course, covered.</em></h2>
+                <div class="muse-cards">
+                    <div class="muse-card c1" role="button" tabindex="0" onclick="window.openCourseFromLanding('AIC270', 'Programming for AI')">
+                        <i class="bi bi-cpu muse-card-icon" aria-hidden="true"></i>
+                        <div class="muse-card-code">AIC270</div>
+                        <div class="muse-card-name">Programming for AI</div>
+                        <div class="muse-card-files">8 files</div>
+                    </div>
+                    <div class="muse-card c2" role="button" tabindex="0" onclick="window.openCourseFromLanding('CSC301', 'Algorithms')">
+                        <i class="bi bi-diagram-3 muse-card-icon" aria-hidden="true"></i>
+                        <div class="muse-card-code">CSC301</div>
+                        <div class="muse-card-name">Algorithms</div>
+                        <div class="muse-card-files">23 files</div>
+                    </div>
+                    <div class="muse-card c3" role="button" tabindex="0" onclick="window.openCourseFromLanding('AIC372', 'Knowledge Rep. & Reasoning')">
+                        <i class="bi bi-diagram-2 muse-card-icon" aria-hidden="true"></i>
+                        <div class="muse-card-code">AIC372</div>
+                        <div class="muse-card-name">Knowledge Rep. &amp; Reasoning</div>
+                        <div class="muse-card-files">5 files</div>
+                    </div>
+                    <div class="muse-card c4" role="button" tabindex="0" onclick="window.openCourseFromLanding('CSC322', 'Operating Systems')">
+                        <i class="bi bi-hdd-stack muse-card-icon" aria-hidden="true"></i>
+                        <div class="muse-card-code">CSC322</div>
+                        <div class="muse-card-name">Operating Systems</div>
+                        <div class="muse-card-files">23 files</div>
+                    </div>
+                    <div class="muse-card c5" role="button" tabindex="0" onclick="window.openCourseFromLanding('MTH262', 'Probability & Statistics')">
+                        <i class="bi bi-percent muse-card-icon" aria-hidden="true"></i>
+                        <div class="muse-card-code">MTH262</div>
+                        <div class="muse-card-name">Probability &amp; Statistics</div>
+                        <div class="muse-card-files">14 files</div>
+                    </div>
+                    <div class="muse-card c6" role="button" tabindex="0" onclick="window.openCourseFromLanding('CSC336', 'Web Technologies')">
+                        <i class="bi bi-code-slash muse-card-icon" aria-hidden="true"></i>
+                        <div class="muse-card-code">CSC336</div>
+                        <div class="muse-card-name">Web Technologies</div>
+                        <div class="muse-card-files">16 files</div>
+                    </div>
+                    <div class="muse-card c7" role="button" tabindex="0" onclick="document.querySelector('.hub-qa-card').scrollIntoView({behavior:'smooth'})">
+                        <i class="bi bi-stars muse-card-icon" aria-hidden="true"></i>
+                        <div class="muse-card-code">AI</div>
+                        <div class="muse-card-name">Ask the Hub</div>
+                        <div class="muse-card-files">Summaries · Quizzes · Viva</div>
+                    </div>
+                </div>
+                <p class="muse-sub">Syllabi, lab manuals, CDFs and lectures for the 5th Semester Artificial Intelligence cohort — with an AI study companion for summaries, quizzes and viva prep.</p>
+                <div class="landing-search-bar-wrap muse-search">
                     <div class="landing-search-bar">
                         <i class="bi bi-search landing-search-icon"></i>
                         <input type="text" id="landingSearchInput" placeholder="Search courses, manuals, CDFs, lectures..." autocomplete="off">
                         <button type="button" class="landing-search-btn" id="landingSearchBtn" onclick="window.submitLandingSearch();">Search</button>
                     </div>
                 </div>
-                <div class="hero-actions">
+                <div class="hero-actions muse-actions">
                     <button type="button" class="action-btn hero-primary-btn" onclick="window.scrollToCourses();">
                         <i class="bi bi-journal-bookmark-fill"></i> Explore Courses
                     </button>
                     <button type="button" class="action-btn hero-secondary-btn" onclick="window.focusSearch();">
                         <i class="bi bi-funnel"></i> Browse All Materials
                     </button>
-                </div>
-              </div>
-                <div class="hero-book" aria-hidden="true">
-                    <div class="book3d" id="heroBook"><div class="book-float">
-                    <svg viewBox="0 0 360 420" fill="none" style="width:100%;height:auto;display:block">
-                        <path d="M78 46h216a14 14 0 0 1 14 14v300a14 14 0 0 1-14 14H78z" fill="#fdfaf1"/>
-                        <path d="M308 60v300M300 60v300M292 60v300" stroke="rgba(0,71,65,.14)" stroke-width="3"/>
-                        <path d="M52 30h228a16 16 0 0 1 16 16v308a16 16 0 0 1-16 16H52z" fill="#004741"/>
-                        <path d="M52 30v340" stroke="rgba(0,0,0,.35)" stroke-width="10"/>
-                        <path d="M74 30v340" stroke="rgba(253,250,241,.18)" stroke-width="3"/>
-                        <rect x="96" y="66" width="164" height="268" rx="8" stroke="#c98a2d" stroke-width="3" fill="none"/>
-                        <g transform="translate(128,118)">
-                            <path d="M50 0 100 22 50 44 0 22z" fill="#c98a2d"/>
-                            <path d="M24 34v16c0 7 12 12 26 12s26-5 26-12V34L50 44z" fill="#fdfaf1"/>
-                            <path d="M100 22v22" stroke="#c98a2d" stroke-width="4" stroke-linecap="round"/>
-                            <circle cx="100" cy="50" r="5" fill="#c98a2d"/>
-                        </g>
-                        <text x="178" y="232" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="34" fill="#fdfaf1">Study</text>
-                        <text x="178" y="270" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="34" fill="#fdfaf1">Hub</text>
-                        <rect x="138" y="288" width="80" height="3" fill="#c98a2d"/>
-                        <text x="178" y="314" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="13" letter-spacing="3" fill="rgba(253,250,241,.75)">FA24-BAI</text>
-                        <path d="M248 30v86l-14-12-14 12V30z" fill="#8a1538"/>
-                    </svg>
-                    </div></div>
                 </div>
             </div>
 
@@ -464,7 +481,7 @@
     </div>
 
 
-<script src="js/script.js?v=32"></script>
+<script src="js/script.js?v=33"></script>
 </body>
 
 </html>
