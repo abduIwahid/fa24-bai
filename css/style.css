@@ -3633,3 +3633,30 @@ img,svg,video{max-width:100%}
     background:rgba(127,200,188,.14) !important;
     box-shadow:0 10px 20px rgba(0,0,0,.45) !important;
 }
+
+/* ===== Footer final fix + marquee (2026-12-12) ===== */
+body{padding-bottom:0 !important}
+.site-footer{
+    background:#004741 !important;
+    box-shadow:0 0 0 100vmax #004741 !important;
+    clip-path:inset(0 -100vmax);
+    margin-bottom:0 !important;
+}
+.marquee{
+    margin:30px 0 8px;
+    background:linear-gradient(90deg,#00332e,#004741 50%,#00332e);
+    box-shadow:0 0 0 100vmax #004741;
+    clip-path:inset(0 -100vmax);
+    overflow:hidden;padding:15px 0;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+}
+.marquee-track{display:flex;width:max-content;animation:marqueeMove 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{
+    font-family:Fraunces,serif;font-weight:700;font-size:clamp(16px,2.2vw,21px);
+    letter-spacing:.06em;color:#fdfaf1;white-space:nowrap;padding-right:14px;
+}
+.marquee-track b{color:var(--flow-gold);font-weight:700;padding-right:14px}
+@keyframes marqueeMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
