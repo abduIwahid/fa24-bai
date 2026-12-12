@@ -3585,3 +3585,18 @@ body{
     box-shadow:0 0 0 100vmax #004741 !important;
     clip-path:inset(0 -100vmax);
 }
+
+/* ===== Fluid width: no fixed zoom, adapts to viewport + browser zoom =====
+   Browser zoom is just a narrower/wider CSS viewport, so fluid sizing
+   with clamp() + breakpoints handles zoom in/out automatically. */
+body{zoom:1 !important}
+.container{
+    width:100% !important;
+    max-width:1180px;
+    margin-left:auto;margin-right:auto;
+    padding-left:clamp(16px,4vw,44px) !important;
+    padding-right:clamp(16px,4vw,44px) !important;
+    box-sizing:border-box;
+}
+@media (min-width:1600px){.container{max-width:1340px}}
+img,svg,video{max-width:100%}
