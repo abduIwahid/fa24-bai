@@ -3794,3 +3794,19 @@ body{padding-bottom:0 !important}
     .muse-card.c1,.muse-card.c2,.muse-card.c3,.muse-card.c4,.muse-card.c5,.muse-card.c6{height:170px;transform:none}
 }
 @media (prefers-reduced-motion:reduce){.muse-card{transition:none}}
+
+/* Muse cards at high zoom / narrow widths: wrap, never clip text */
+.muse-card-name{overflow-wrap:break-word;hyphens:auto}
+@media (max-width:900px){
+    .muse-cards{flex-wrap:wrap;align-items:stretch}
+    .muse-card{flex:1 1 30%}
+    .muse-card.c1,.muse-card.c2,.muse-card.c3,
+    .muse-card.c4,.muse-card.c5,.muse-card.c6{height:190px;transform:none}
+    .muse-card-name{font-size:16px}
+}
+@media (max-width:520px){
+    .muse-card{flex:1 1 44%}
+    .muse-card.c1,.muse-card.c2,.muse-card.c3,
+    .muse-card.c4,.muse-card.c5,.muse-card.c6{height:160px}
+    .muse-card-name{font-size:15px}
+}
