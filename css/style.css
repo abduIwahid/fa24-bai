@@ -3577,3 +3577,11 @@ body{
 .menu-item:hover{color:var(--accent) !important}
 .view-all-link{transition:color .2s ease,transform .25s cubic-bezier(.22,1,.36,1)}
 .view-all-link:hover{color:var(--flow-gold) !important;transform:translateX(3px)}
+
+/* Footer full-bleed fix: body zoom breaks 100vw math, so extend the
+   green band with a clipped mega shadow instead */
+.site-footer{
+    margin-left:0 !important;margin-right:0 !important;
+    box-shadow:0 0 0 100vmax #004741 !important;
+    clip-path:inset(0 -100vmax);
+}
