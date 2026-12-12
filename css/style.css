@@ -3672,3 +3672,12 @@ body{padding-bottom:0 !important}
 }
 .hero-book{width:clamp(240px,24vw,380px)}
 .landing-hero h1,.landing-hero-title{font-size:clamp(38px,5.2vw,76px)}
+
+/* Book centered in the empty right space of the hero */
+.landing-hero{display:grid !important;grid-template-columns:1.05fr .95fr;align-items:center}
+.hero-book-wrap{display:flex !important;justify-content:center;align-items:center;width:100%}
+.hero-book{margin:0 auto}
+@media (max-width:1024px){
+    .landing-hero{grid-template-columns:1fr}
+    .hero-book-wrap{display:none !important}
+}
