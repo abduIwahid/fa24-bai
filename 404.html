@@ -1,313 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 — Page Not Found | FA24-BAI Study Hub</title>
-    <meta name="description" content="This page could not be found on the FA24-BAI Study Hub.">
-    <meta name="theme-color" content="#f0ede4" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0c1f1c" media="(prefers-color-scheme: dark)">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script>
-        // Apply the saved theme before first paint (same logic as the home page)
-        (function () {
-            var t = null;
-            try { t = localStorage.getItem('fa24bai_theme'); } catch (e) { /* ignore */ }
-            if (t !== 'dark' && t !== 'light') {
-                t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            }
-            document.documentElement.setAttribute('data-theme', t);
-        })();
-    </script>
-    <style>
-        :root {
-            --bg-color: #f0ede4;
-            --text-color: #004741;
-            --card-bg: #ffffff;
-            --accent: #004741;
-            --accent-light: #e6f0ef;
-            --border-color: #c0d1cf;
-            --shadow: 0 4px 6px -1px rgba(0, 71, 65, 0.1), 0 2px 4px -1px rgba(0, 71, 65, 0.06);
-            --hover-shadow: 0 10px 15px -3px rgba(0, 71, 65, 0.1), 0 4px 6px -2px rgba(0, 71, 65, 0.05);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Page Not Found | FA24-BAI Study Hub</title>
+<meta name="description" content="This page could not be found on the FA24-BAI Study Hub.">
+<meta name="theme-color" content="#004741">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>
+    (function () {
+        var t = null;
+        try { t = localStorage.getItem('fa24bai_theme'); } catch (e) { /* ignore */ }
+        if (t !== 'dark' && t !== 'light') { t = 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+    })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    :root{
+        --bg:#f0ede4; --ink:#17352f; --green:#004741; --green-2:#0a6b5e;
+        --muted:#5d6f68; --line:rgba(0,71,65,.18); --gold:#c98a2d;
+    }
+    [data-theme="dark"]{
+        --bg:#0c1f1c; --ink:#e7f0ec; --green:#7fc8bc; --green-2:#9fd8cb;
+        --muted:#9db8ae; --line:rgba(231,240,236,.16);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+        font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);
+        background:
+            radial-gradient(900px 500px at 85% -5%, rgba(10,107,94,.14), transparent 60%),
+            radial-gradient(700px 420px at -10% 30%, rgba(201,138,45,.12), transparent 60%),
+            var(--bg);
+        min-height:100vh;display:flex;flex-direction:column;overflow-x:clip;
+    }
+    .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,44px);flex:1;display:flex;flex-direction:column}
+    header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:26px 0 8px;flex-wrap:wrap}
+    .brand{font-family:Fraunces,serif;font-weight:800;font-size:clamp(22px,3vw,30px);color:var(--green);text-decoration:none}
+    .brand small{font-family:"Plus Jakarta Sans",sans-serif;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-left:10px}
+    nav{display:flex;gap:clamp(16px,3vw,30px)}
+    nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;position:relative;padding:4px 0}
+    nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:width .25s ease}
+    nav a:hover::after{width:100%}
 
-        [data-theme="dark"] {
-            --bg-color: #0c1f1c;
-            --text-color: #e7f0ec;
-            --card-bg: #132e29;
-            --accent: #7fc8bc;
-            --accent-light: rgba(127, 200, 188, 0.14);
-            --border-color: #275047;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.45), 0 2px 4px -1px rgba(0, 0, 0, 0.35);
-            --hover-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
-        }
+    .stage{
+        flex:1;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;
+        gap:clamp(24px,5vw,64px);padding:clamp(30px,6vw,70px) 0;
+    }
+    .eyebrow{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--green-2)}
+    .code{
+        font-family:Fraunces,serif;font-weight:800;letter-spacing:-.02em;line-height:.95;
+        font-size:clamp(110px,19vw,240px);color:var(--green);
+    }
+    .code em{font-style:italic;font-weight:500;color:var(--gold)}
+    h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(28px,4.4vw,44px);line-height:1.12;margin-top:8px}
+    .desc{margin-top:14px;color:var(--muted);font-size:clamp(15px,2vw,17.5px);line-height:1.65;max-width:52ch}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .btn{
+        display:inline-block;text-decoration:none;font-weight:700;font-size:14.5px;
+        padding:14px 28px;border-radius:999px;
+        transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s ease,box-shadow .25s ease,color .25s ease,border-color .25s ease;
+    }
+    .btn-primary{background:var(--green);color:#fdfaf1}
+    [data-theme="dark"] .btn-primary{color:#0c1f1c}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,71,65,.30);background:var(--green-2)}
+    .btn-ghost{border:1.5px solid var(--line);color:var(--ink)}
+    .btn-ghost:hover{background:var(--green);color:#fdfaf1;border-color:var(--green);transform:translateY(-2px)}
+    .btn:active{transform:translateY(0);box-shadow:none}
+    .quick{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+    .quick a{color:var(--green-2);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--green-2);transition:color .2s ease,border-color .2s ease}
+    .quick a:hover{color:var(--gold);border-bottom-color:var(--gold)}
 
-        * {
-            box-sizing: border-box;
-        }
+    .book-side{display:flex;justify-content:center;perspective:900px}
+    .book3d{width:min(300px,80%);filter:drop-shadow(0 34px 34px rgba(0,71,65,.28));will-change:transform}
+    .book-float{animation:bookFloat 6s ease-in-out infinite alternate}
+    @keyframes bookFloat{from{transform:translateY(-9px) rotate(-2deg)}to{transform:translateY(11px) rotate(2deg)}}
+    .lost-tag{
+        text-align:center;margin-top:20px;font-size:12px;font-weight:800;
+        letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+    }
 
-        body {
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 1.25rem;
-        }
+    footer{
+        background:linear-gradient(180deg,#0a5a50 0%,#004741 55%,#00332e 100%);
+        color:rgba(253,250,241,.78);text-align:center;
+        padding:40px clamp(16px,4vw,44px) 0;font-size:13.5px;
+    }
+    footer a{color:#f3d9a4;text-decoration:none;transition:color .2s ease}
+    footer a:hover{color:#fff}
+    .footer-wordmark{
+        font-family:Fraunces,serif;font-weight:800;letter-spacing:-.01em;
+        font-size:clamp(52px,11.5vw,160px);line-height:.92;text-align:center;
+        color:rgba(253,250,241,.16);white-space:nowrap;overflow:hidden;
+        user-select:none;pointer-events:none;margin-top:26px;
+    }
+    .footer-wordmark span{display:inline-block;transform:translateY(60%);opacity:0}
+    .footer-wordmark.in-view span{animation:wmRise .9s cubic-bezier(.22,1,.36,1) forwards}
+    @keyframes wmRise{to{transform:translateY(18%);opacity:1}}
 
-        .nf-topbar {
-            width: 100%;
-            max-width: 1200px;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-
-        .nf-topbar a {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            text-decoration: none;
-            color: var(--text-color);
-            font-weight: 700;
-            font-size: 1.05rem;
-        }
-
-        .nf-topbar img {
-            width: 38px;
-            height: 38px;
-            border-radius: 8px;
-            box-shadow: var(--shadow);
-        }
-
-        .nf-card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            box-shadow: var(--shadow);
-            max-width: 560px;
-            width: 100%;
-            margin: auto;
-            padding: 2rem 1.75rem 2.25rem;
-            text-align: center;
-        }
-
-        .nf-text {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            opacity: 0.75;
-            margin: 0.75rem auto 1.5rem;
-            max-width: 400px;
-        }
-
-        .nf-home-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            background-color: var(--accent);
-            color: var(--card-bg);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            padding: 0.8rem 1.5rem;
-            border-radius: 8px;
-            min-height: 44px;
-            transition: opacity 0.3s, box-shadow 0.3s;
-        }
-
-        [data-theme="dark"] .nf-home-btn {
-            color: #0c1f1c;
-        }
-
-        .nf-home-btn:hover {
-            opacity: 0.92;
-            box-shadow: var(--hover-shadow);
-        }
-
-        .nf-home-btn:focus-visible {
-            outline: 3px solid var(--accent);
-            outline-offset: 3px;
-        }
-
-        /* === Animated face (from Uiverse.io by preet_7613), themed via currentColor === */
-        .my-custom-face-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: transparent;
-            color: var(--text-color);
-            padding: 0.5rem 0 0.25rem;
-        }
-
-        .my-custom-face-container .face {
-            width: clamp(140px, 38vw, 190px);
-        }
-
-        .my-custom-face-container .face__eyes,
-        .my-custom-face-container .face__eye-lid,
-        .my-custom-face-container .face__mouth-left,
-        .my-custom-face-container .face__mouth-right,
-        .my-custom-face-container .face__nose,
-        .my-custom-face-container .face__pupil {
-            animation: eyes 1s 0.3s forwards;
-        }
-
-        .my-custom-face-container .face__eye-lid,
-        .my-custom-face-container .face__pupil {
-            animation-duration: 4s;
-            animation-delay: 1.3s;
-            animation-iteration-count: infinite;
-        }
-
-        .my-custom-face-container .face__eye-lid {
-            animation-name: eye-lid;
-        }
-
-        .my-custom-face-container .face__mouth-left {
-            animation-name: mouth-left;
-        }
-
-        .my-custom-face-container .face__mouth-right {
-            animation-name: mouth-right;
-        }
-
-        .my-custom-face-container .face__nose {
-            animation-name: nose;
-        }
-
-        .my-custom-face-container .face__pupil {
-            animation-name: pupil;
-        }
-
-        @keyframes eye-lid {
-            0%,
-            40%,
-            45%,
-            100% {
-                transform: translateY(0);
-            }
-
-            42.5% {
-                transform: translateY(17.5px);
-            }
-        }
-
-        @keyframes eyes {
-            from {
-                transform: translateY(112.5px);
-            }
-
-            to {
-                transform: translateY(15px);
-            }
-        }
-
-        @keyframes pupil {
-            0%,
-            37.5%,
-            40%,
-            45%,
-            87.5%,
-            100% {
-                stroke-dashoffset: 0;
-                transform: translate(0, 0);
-            }
-
-            12.5%,
-            25%,
-            62.5%,
-            75% {
-                transform: translate(-35px, 0);
-            }
-
-            42.5% {
-                stroke-dashoffset: 35;
-                transform: translate(0, 17.5px);
-            }
-        }
-
-        @keyframes mouth-left {
-            from,
-            50% {
-                stroke-dashoffset: -102;
-            }
-
-            to {
-                stroke-dashoffset: 0;
-            }
-        }
-
-        @keyframes mouth-right {
-            from,
-            50% {
-                stroke-dashoffset: 102;
-            }
-
-            to {
-                stroke-dashoffset: 0;
-            }
-        }
-
-        @keyframes nose {
-            from {
-                transform: translate(0, 0);
-            }
-
-            to {
-                transform: translate(0, 22.5px);
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .my-custom-face-container .face__eyes,
-            .my-custom-face-container .face__eye-lid,
-            .my-custom-face-container .face__mouth-left,
-            .my-custom-face-container .face__mouth-right,
-            .my-custom-face-container .face__nose,
-            .my-custom-face-container .face__pupil {
-                animation: none;
-            }
-        }
-    </style>
+    /* Book only on large screens, same rule as home */
+    @media (max-width:1024px){
+        .book-side{display:none}
+        .stage{grid-template-columns:1fr}
+        .desc{max-width:68ch}
+    }
+    @media (max-width:600px){
+        .actions{flex-direction:column;align-items:stretch}
+        .btn{text-align:center}
+        nav{gap:18px}
+    }
+    @media (prefers-reduced-motion:reduce){
+        .book-float{animation:none}
+        .footer-wordmark span{transform:translateY(18%);opacity:1;animation:none}
+    }
+</style>
 </head>
-
 <body>
-    <div class="nf-topbar">
-        <a href="/">
-            <img src="/logo-full.svg" alt="Study Hub logo">
-        </a>
-    </div>
+<div class="wrap">
+    <header>
+        <a class="brand" href="/">Study Hub<small>FA24-BAI</small></a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/#/bookmarks">Saved</a>
+            <a href="https://github.com/abduIwahid/fa24-bai" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+    </header>
 
-    <main class="nf-card">
-        <div class="my-custom-face-container" aria-hidden="true">
-            <svg class="face" viewBox="0 0 320 380">
-                <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="25">
-                    <g class="face__eyes" transform="translate(0,112.5)">
-                        <g transform="translate(15,0)">
-                            <polyline class="face__eye-lid" points="37,0 0,120 75,120"></polyline>
-                            <polyline class="face__pupil" points="55,120 55,155" stroke-dasharray="35 35"></polyline>
-                        </g>
-                        <g transform="translate(230,0)">
-                            <polyline class="face__eye-lid" points="37,0 0,120 75,120"></polyline>
-                            <polyline class="face__pupil" points="55,120 55,155" stroke-dasharray="35 35"></polyline>
-                        </g>
-                    </g>
-                    <rect class="face__nose" x="132.5" y="112.5" width="55" height="155" rx="4" ry="4"></rect>
-                    <g transform="translate(65,334)" stroke-dasharray="102 102">
-                        <path class="face__mouth-left" d="M 0 30 C 0 30 40 0 95 0"></path>
-                        <path class="face__mouth-right" d="M 95 0 C 150 0 190 30 190 30"></path>
-                    </g>
-                </g>
-            </svg>
+    <main class="stage">
+        <div>
+            <div class="eyebrow">Page not found</div>
+            <div class="code">4<em>0</em>4</div>
+            <h1>This page slipped off the shelf.</h1>
+            <p class="desc">The link may be old, or the file may have moved to another course folder. Head back home and search — everything for the FA24-BAI cohort is still there.</p>
+            <div class="actions">
+                <a class="btn btn-primary" href="/">Back to Home</a>
+                <a class="btn btn-ghost" href="/#/bookmarks">Open Saved Files</a>
+            </div>
+            <div class="quick">
+                <span>Popular:</span>
+                <a href="/">Semester Courses</a>
+                <a href="/">Ask the Hub</a>
+                <a href="/">Class Notices</a>
+            </div>
         </div>
-
-        <p class="nf-text">The page you are looking for doesn't exist, or the link may be broken. Let's get you back to your study material.</p>
-        <a class="nf-home-btn" href="/">← Back to Study Hub</a>
+        <div class="book-side" aria-hidden="true">
+            <div>
+                <div class="book3d" id="heroBook"><div class="book-float">
+                <svg viewBox="0 0 360 420" fill="none" style="width:100%;height:auto;display:block">
+                    <path d="M78 46h216a14 14 0 0 1 14 14v300a14 14 0 0 1-14 14H78z" fill="#fdfaf1"/>
+                    <path d="M308 60v300M300 60v300M292 60v300" stroke="rgba(0,71,65,.14)" stroke-width="3"/>
+                    <path d="M52 30h228a16 16 0 0 1 16 16v308a16 16 0 0 1-16 16H52z" fill="#004741"/>
+                    <path d="M52 30v340" stroke="rgba(0,0,0,.35)" stroke-width="10"/>
+                    <path d="M74 30v340" stroke="rgba(253,250,241,.18)" stroke-width="3"/>
+                    <rect x="96" y="66" width="164" height="268" rx="8" stroke="#c98a2d" stroke-width="3" fill="none"/>
+                    <text x="178" y="196" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="72" fill="#fdfaf1">404</text>
+                    <rect x="138" y="222" width="80" height="3" fill="#c98a2d"/>
+                    <text x="178" y="258" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="14" letter-spacing="3" fill="rgba(253,250,241,.8)">LOST PAGE</text>
+                    <text x="178" y="310" text-anchor="middle" font-family="Fraunces,serif" font-style="italic" font-size="19" fill="rgba(253,250,241,.65)">Study Hub</text>
+                    <path d="M248 30v86l-14-12-14 12V30z" fill="#8a1538"/>
+                </svg>
+                </div></div>
+                <div class="lost-tag">Lost &amp; Found — Shelf 404</div>
+            </div>
+        </div>
     </main>
-</body>
+</div>
 
+<footer>
+    <div>
+        <a href="/terms.html">Terms &amp; Conditions</a> &nbsp;·&nbsp;
+        <a href="/privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
+        <a href="https://github.com/abduIwahid/fa24-bai" target="_blank" rel="noopener">Star on GitHub</a>
+    </div>
+    <div class="footer-wordmark" id="footerWordmark" aria-hidden="true"></div>
+</footer>
+
+<script>
+    (function () {
+        var book = document.getElementById('heroBook');
+        if (book && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            var tx = 0, ty = 0, cx = 0, cy = 0;
+            window.addEventListener('pointermove', function (e) {
+                tx = (e.clientX / window.innerWidth - 0.5) * 2;
+                ty = (e.clientY / window.innerHeight - 0.5) * 2;
+            }, { passive: true });
+            (function animate() {
+                cx += (tx - cx) * 0.07;
+                cy += (ty - cy) * 0.07;
+                book.style.transform =
+                    'rotateY(' + (cx * 14).toFixed(2) + 'deg) rotateX(' + (-cy * 10).toFixed(2) +
+                    'deg) translate(' + (-cx * 10).toFixed(1) + 'px,' + (-cy * 8).toFixed(1) + 'px)';
+                requestAnimationFrame(animate);
+            })();
+        }
+        var wm = document.getElementById('footerWordmark');
+        'STUDY HUB'.split('').forEach(function (ch, i) {
+            var s = document.createElement('span');
+            s.textContent = ch === ' ' ? '\u00A0' : ch;
+            s.style.animationDelay = (i * 0.07) + 's';
+            wm.appendChild(s);
+        });
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { if (e.isIntersecting) wm.classList.add('in-view'); });
+            }, { threshold: 0.3 }).observe(wm);
+        } else { wm.classList.add('in-view'); }
+    })();
+</script>
+</body>
 </html>
