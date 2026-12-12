@@ -2635,3 +2635,22 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener('click', ask);
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') ask(); });
 })();
+
+/* Flow theme: hero book 3D tilt follows the mouse (large screens) */
+(function () {
+    var book = document.getElementById('heroBook');
+    if (!book || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var tx = 0, ty = 0, cx = 0, cy = 0;
+    window.addEventListener('pointermove', function (e) {
+        tx = (e.clientX / window.innerWidth - 0.5) * 2;
+        ty = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+    (function animate() {
+        cx += (tx - cx) * 0.07;
+        cy += (ty - cy) * 0.07;
+        book.style.transform =
+            'rotateY(' + (cx * 14).toFixed(2) + 'deg) rotateX(' + (-cy * 10).toFixed(2) +
+            'deg) translate(' + (-cx * 10).toFixed(1) + 'px,' + (-cy * 8).toFixed(1) + 'px)';
+        requestAnimationFrame(animate);
+    })();
+})();
