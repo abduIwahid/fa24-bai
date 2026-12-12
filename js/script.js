@@ -2654,3 +2654,24 @@ document.addEventListener("DOMContentLoaded", () => {
         requestAnimationFrame(animate);
     })();
 })();
+
+/* Footer giant wordmark: staggered letter rise (ui-layouts footer) */
+(function () {
+    var wm = document.getElementById('footerWordmark');
+    if (!wm) return;
+    'STUDY HUB'.split('').forEach(function (ch, i) {
+        var s = document.createElement('span');
+        s.textContent = ch === ' ' ? '\u00A0' : ch;
+        s.style.animationDelay = (i * 0.07) + 's';
+        wm.appendChild(s);
+    });
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) wm.classList.add('in-view');
+            });
+        }, { threshold: 0.3 }).observe(wm);
+    } else {
+        wm.classList.add('in-view');
+    }
+})();

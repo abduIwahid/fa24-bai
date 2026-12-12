@@ -3532,3 +3532,48 @@ body{
     .course-card{padding:18px 2px !important}
     .course-card:hover{padding-left:10px !important}
 }
+
+/* ===== Green footer + giant wordmark + button hovers (2026-12-12) ===== */
+.site-footer{
+    background:linear-gradient(180deg,#0a5a50 0%,#004741 55%,#00332e 100%) !important;
+    border:none !important;box-shadow:none !important;border-radius:0 !important;
+    margin:44px calc(50% - 50vw) 0 !important;
+    padding:48px clamp(18px,4vw,44px) 0 !important;
+    color:rgba(253,250,241,.78) !important;text-align:center;
+}
+.site-footer a{color:#f3d9a4 !important;transition:color .2s ease}
+.site-footer a:hover{color:#fff !important}
+.sf-dot{color:rgba(253,250,241,.45) !important}
+.footer-wordmark{
+    font-family:Fraunces,serif;font-weight:800;letter-spacing:-.01em;
+    font-size:clamp(52px,11.5vw,160px);line-height:.92;text-align:center;
+    color:rgba(253,250,241,.16);white-space:nowrap;overflow:hidden;
+    user-select:none;pointer-events:none;margin-top:30px;
+}
+.footer-wordmark span{display:inline-block;transform:translateY(60%);opacity:0}
+.footer-wordmark.in-view span{animation:wmRise .9s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes wmRise{to{transform:translateY(18%);opacity:1}}
+@media (prefers-reduced-motion:reduce){
+    .footer-wordmark span{transform:translateY(18%);opacity:1;animation:none}
+}
+
+/* Button hover effects everywhere */
+.action-btn,.landing-search-btn,.hub-qa-btn,.request-btn,.ai-action-btn,.upload-submit{
+    transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s ease,
+               box-shadow .25s ease,color .25s ease,border-color .25s ease !important;
+}
+.action-btn:hover,.landing-search-btn:hover,.hub-qa-btn:hover,.request-btn:hover,.upload-submit:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 24px rgba(0,71,65,.30) !important;
+}
+.action-btn:active,.landing-search-btn:active,.hub-qa-btn:active,.request-btn:active,.upload-submit:active{
+    transform:translateY(0);box-shadow:none !important;
+}
+.hero-secondary-btn:hover{
+    background:var(--accent) !important;color:#fdfaf1 !important;border-color:var(--accent) !important;
+}
+.ai-action-btn:hover{transform:translateY(-2px)}
+.menu-item{transition:color .2s ease}
+.menu-item:hover{color:var(--accent) !important}
+.view-all-link{transition:color .2s ease,transform .25s cubic-bezier(.22,1,.36,1)}
+.view-all-link:hover{color:var(--flow-gold) !important;transform:translateX(3px)}
