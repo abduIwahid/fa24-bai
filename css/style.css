@@ -3660,3 +3660,15 @@ body{padding-bottom:0 !important}
 .marquee-track b{color:var(--flow-gold);font-weight:700;padding-right:14px}
 @keyframes marqueeMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+/* ===== Truly fluid container: fills the screen at every zoom =====
+   Zoom out = wider CSS viewport, zoom in = narrower. The container
+   stretches with it; only side padding breathes via clamp(). */
+.container{
+    max-width:none !important;
+    width:100% !important;
+    padding-left:clamp(16px,5vw,84px) !important;
+    padding-right:clamp(16px,5vw,84px) !important;
+}
+.hero-book{width:clamp(240px,24vw,380px)}
+.landing-hero h1,.landing-hero-title{font-size:clamp(38px,5.2vw,76px)}
