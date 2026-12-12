@@ -3826,3 +3826,20 @@ body{padding-bottom:0 !important}
     .muse-card-name{font-size:11.5px;line-height:1.25}
     .muse-card-files{font-size:10px}
 }
+
+/* ===== Muse cards: vertical rectangles at EVERY zoom/width =====
+   One row always; only the size scales with the screen. */
+.muse-cards{flex-wrap:nowrap !important;align-items:flex-end;gap:clamp(5px,1.2vw,18px)}
+.muse-card{flex:1 1 0 !important;min-width:0;padding:clamp(8px,1.4vw,16px) clamp(6px,1.1vw,14px)}
+.muse-card.c1{height:clamp(150px,19.5vw,250px) !important;transform:rotate(-2.4deg)}
+.muse-card.c2{height:clamp(190px,25vw,320px) !important;transform:rotate(1.6deg)}
+.muse-card.c3{height:clamp(135px,16.8vw,215px) !important;transform:rotate(-1.2deg)}
+.muse-card.c4{height:clamp(175px,23vw,295px) !important;transform:rotate(2deg)}
+.muse-card.c5{height:clamp(145px,18.4vw,235px) !important;transform:rotate(-1.8deg)}
+.muse-card.c6{height:clamp(180px,23.8vw,305px) !important;transform:rotate(1.3deg)}
+.muse-card.c7{height:clamp(140px,17.6vw,225px) !important;transform:rotate(-2deg)}
+.muse-card-icon{font-size:clamp(13px,1.8vw,22px)}
+.muse-card-code{font-size:clamp(7.5px,.9vw,11px);letter-spacing:.1em}
+.muse-card-name{font-size:clamp(10px,1.65vw,21px)}
+.muse-card-files{font-size:clamp(9px,1vw,12.5px)}
+@media (max-width:1024px){.muse-card.c7{display:none}}
