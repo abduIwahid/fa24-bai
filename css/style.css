@@ -3810,3 +3810,19 @@ body{padding-bottom:0 !important}
     .muse-card.c4,.muse-card.c5,.muse-card.c6{height:160px}
     .muse-card-name{font-size:15px}
 }
+
+/* Mobile: cards stay vertical rectangles in one row, like desktop */
+@media (max-width:640px){
+    .muse-cards{flex-wrap:nowrap;align-items:flex-end;gap:7px}
+    .muse-card{flex:1 1 0;padding:12px 8px;border-radius:11px}
+    .muse-card.c1{height:215px;transform:rotate(-2deg)}
+    .muse-card.c2{height:265px;transform:rotate(1.4deg)}
+    .muse-card.c3{height:190px;transform:rotate(-1deg)}
+    .muse-card.c4{height:245px;transform:rotate(1.6deg)}
+    .muse-card.c5{height:205px;transform:rotate(-1.4deg)}
+    .muse-card.c6{height:255px;transform:rotate(1.2deg)}
+    .muse-card-icon{font-size:16px;top:10px;left:8px}
+    .muse-card-code{font-size:8.5px;letter-spacing:.08em}
+    .muse-card-name{font-size:11.5px;line-height:1.25}
+    .muse-card-files{font-size:10px}
+}
