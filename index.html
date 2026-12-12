@@ -42,7 +42,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=53">
+    <link rel="stylesheet" href="css/style.css?v=54">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <meta name="google-site-verification" content="V9W5eQmNGsddSR0k1tUxfbeawcnBWbiBXadOwRLmBoE" />
 </head>
@@ -351,13 +351,42 @@
         </section>
 
         <footer class="site-footer">
-            <nav class="sf-links" aria-label="Footer">
-                <a href="terms.html">Terms &amp; Conditions</a>
-                <span class="sf-dot" aria-hidden="true">·</span>
+            <div class="footer-grid">
+                <div>
+                    <h2>Let’s study <em>smarter</em> together</h2>
+                    <p class="news-label">Search the hub for any file</p>
+                    <form class="footer-pill" id="footerSearchForm">
+                        <input type="search" id="footerSearchInput" placeholder="Search courses, manuals, CDFs…" aria-label="Search the hub">
+                        <button type="submit" aria-label="Search"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+                    </form>
+                </div>
+                <div class="footer-cols">
+                    <div>
+                        <h3>SITEMAP</h3>
+                        <ul>
+                            <li><a href="#/">Home</a></li>
+                            <li><a href="#/courses">Courses</a></li>
+                            <li><a href="#/">Ask the Hub</a></li>
+                            <li><a href="#/bookmarks">Saved Files</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>CONNECT</h3>
+                        <ul>
+                            <li><a href="https://github.com/abduIwahid/fa24-bai" target="_blank" rel="noopener">GitHub</a></li>
+                            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+                            <li><a href="privacy.html">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="wordmark-band">
+                <div class="footer-wordmark" id="footerWordmark" aria-hidden="true"></div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 FA24-BAI Study Hub · COMSATS University Islamabad, Attock Campus</span>
                 <a href="privacy.html">Privacy Policy</a>
-            </nav>
-            <p class="sf-star"><a href="https://github.com/abduIwahid/fa24-bai" target="_blank" rel="noopener">Found this hub helpful? Give it a <i class="bi bi-star-fill" aria-hidden="true"></i> on GitHub — it keeps the project going.</a></p>
-            <div class="footer-wordmark" id="footerWordmark" aria-hidden="true"></div>
+            </div>
         </footer>
 
     </div>
@@ -435,7 +464,7 @@
     </div>
 
 
-<script src="js/script.js?v=31"></script>
+<script src="js/script.js?v=32"></script>
 </body>
 
 </html>

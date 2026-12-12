@@ -2675,3 +2675,19 @@ document.addEventListener("DOMContentLoaded", () => {
         wm.classList.add('in-view');
     }
 })();
+
+/* Footer search pill: feeds the landing search */
+(function () {
+    var form = document.getElementById('footerSearchForm');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var q = document.getElementById('footerSearchInput').value.trim();
+        var landing = document.getElementById('landingSearchInput');
+        if (landing) landing.value = q;
+        window.location.hash = '#/';
+        if (typeof window.submitLandingSearch === 'function') {
+            setTimeout(function () { window.submitLandingSearch(); }, 60);
+        }
+    });
+})();
