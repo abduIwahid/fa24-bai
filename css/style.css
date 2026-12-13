@@ -3900,3 +3900,9 @@ body{padding-bottom:0 !important}
     transition:color .2s ease,border-color .2s ease;
 }
 .footer-credit:hover{color:#fff !important;border-bottom-color:#fff}
+
+/* Ask the Hub mobile fix (2026-12-13): column flex turned flex-basis into a 260px-tall input */
+@media (max-width:600px){
+    .hub-qa-row input{flex:0 0 auto !important;height:52px !important;min-height:52px !important;width:100%}
+    .hub-qa-btn{width:100%}
+}

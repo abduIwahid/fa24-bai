@@ -8,7 +8,7 @@
 //     fallback, so previously opened files stay readable offline
 //   - /api/* : network only, never cached (live data + admin actions)
 
-const CACHE_NAME = 'fa24bai-shell-v63';
+const CACHE_NAME = 'fa24bai-shell-v64';
 const SHELL_ASSETS = [
     '/',
     '/index.html',
