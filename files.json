@@ -538,5 +538,23 @@
     "updatedAt": "2026-12-15T20:07:20+05:00",
     "createdAt": "2026-12-15T20:07:20+05:00",
     "size": 2832389
+  },
+  {
+    "name": "5th Semester/WEB/Lectures/Lecture_09_Request_Handling_Routing_HTTP_Status_Codes_Headers.pdf",
+    "createdAt": "2026-12-16T18:19:01+05:00",
+    "updatedAt": "2026-12-16T18:19:01+05:00",
+    "size": 392005
+  },
+  {
+    "name": "5th Semester/WEB/Lectures/Lecture_10_REST_API_Development_and_Authentication.pdf",
+    "createdAt": "2026-12-16T18:19:01+05:00",
+    "updatedAt": "2026-12-16T18:19:01+05:00",
+    "size": 495823
+  },
+  {
+    "name": "5th Semester/WEB/Lectures/Lecture_11_Database_connectivity_PostgreSQL_ORM.pdf",
+    "createdAt": "2026-12-16T18:19:01+05:00",
+    "updatedAt": "2026-12-16T18:19:01+05:00",
+    "size": 913691
   }
 ]
