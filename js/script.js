@@ -206,6 +206,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         renderCurrentTab();
 
+        // Route changes start at the top, instantly. Without this the
+        // viewport stays at the old scroll depth; when the new view is
+        // shorter (e.g. a course page vs the long landing page) that
+        // lands inside the green footer and the page looks blank —
+        // smooth scrolling gets cancelled by the layout shrink on iOS.
+        if (!pendingHighlight) window.scrollTo(0, 0);
+
         if (pendingHighlight) {
             setTimeout(() => highlightPending(), 90);
         }
