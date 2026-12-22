@@ -627,6 +627,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // === Shared helpers (Round 2) ===
     const DAY_MS = 24 * 60 * 60 * 1000;
 
+    // Site-wide ordering (Wadi, 2026-12-22): newest upload first,
+    // earliest at the bottom, in every course/section.
+    const fileTime = (f) => Date.parse(f.createdAt || f.updatedAt) || 0;
+    const byNewestFirst = (a, b) => fileTime(b) - fileTime(a);
+
     const escapeHtml = (s) => String(s == null ? '' : s)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
@@ -720,7 +725,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>`;
             return;
         }
-        const files = bookmarks.map(n => allFiles.find(f => f.rawName === n)).filter(Boolean);
+        const files = bookmarks.map(n => allFiles.find(f => f.rawName === n)).filter(Boolean).sort(byNewestFirst);
         if (files.length === 0) {
             bookmarksContainer.innerHTML = '<div class="no-results" style="grid-column: 1 / -1; padding: 2.5rem 1rem; text-align: center; color: #777;">No bookmarks yet. Tap the star on any material to save it here for revision week.</div>';
             return;
@@ -1679,7 +1684,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 return tokens.every(token => hay.includes(token));
             })
             .map(file => ({ file, score: scoreOf(file) }))
-            .sort((a, b) => (b.score - a.score) || a.file.cleanName.localeCompare(b.file.cleanName))
+            .sort((a, b) => (b.score - a.score) || byNewestFirst(a.file, b.file))
             .map(entry => entry.file);
 
         if (searchResultsInfo) {
@@ -1895,7 +1900,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // newly added file automatically takes the top spot.
             const folderFiles = allFiles
                 .filter(f => f.course.code === selectedCourseCode && f.resourceType === selectedFolder)
-                .sort((a, b) => (Date.parse(b.createdAt || b.updatedAt) || 0) - (Date.parse(a.createdAt || a.updatedAt) || 0));
+                .sort(byNewestFirst);
             currentFolderFiles = folderFiles;
 
             coursesContainer.innerHTML = '';
@@ -1992,6 +1997,10 @@ document.addEventListener("DOMContentLoaded", () => {
                         size: typeof file.size === 'number' ? file.size : null
                     };
                 });
+
+                // Newest upload first everywhere: courses, folders,
+                // search groups and shortcuts inherit this order.
+                allFiles.sort(byNewestFirst);
 
                 // Extract unique folders
                 const folders = new Set();
