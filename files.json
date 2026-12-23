@@ -493,15 +493,15 @@
   },
   {
     "name": "5th Semester/WEB/Lectures/JavaScript_Regular_Expressions_Tutorial.pdf",
-    "updatedAt": "2026-12-01T21:07:59+05:00",
+    "updatedAt": "2026-12-22T22:27:36+05:00",
     "createdAt": "2026-12-01T21:07:59+05:00",
-    "size": 269941
+    "size": 269936
   },
   {
     "name": "5th Semester/WEB/Lectures/Document_Object_Model_DOM-v2.pdf",
-    "updatedAt": "2026-12-01T21:07:59+05:00",
+    "updatedAt": "2026-12-22T22:27:36+05:00",
     "createdAt": "2026-12-01T21:07:59+05:00",
-    "size": 401337
+    "size": 401332
   },
   {
     "name": "5th Semester/DAA/Lectures/CSC301_Dynamic_Programming_COMPLETE_CDF_Fall_2026.pdf",
@@ -542,19 +542,55 @@
   {
     "name": "5th Semester/WEB/Lectures/Lecture_09_Request_Handling_Routing_HTTP_Status_Codes_Headers.pdf",
     "createdAt": "2026-12-16T18:19:01+05:00",
-    "updatedAt": "2026-12-16T18:19:01+05:00",
-    "size": 392005
+    "updatedAt": "2026-12-22T22:27:36+05:00",
+    "size": 392000
   },
   {
     "name": "5th Semester/WEB/Lectures/Lecture_10_REST_API_Development_and_Authentication.pdf",
     "createdAt": "2026-12-16T18:19:01+05:00",
-    "updatedAt": "2026-12-16T18:19:01+05:00",
-    "size": 495823
+    "updatedAt": "2026-12-22T22:27:36+05:00",
+    "size": 495818
   },
   {
     "name": "5th Semester/WEB/Lectures/Lecture_11_Database_connectivity_PostgreSQL_ORM.pdf",
     "createdAt": "2026-12-16T18:19:01+05:00",
-    "updatedAt": "2026-12-16T18:19:01+05:00",
-    "size": 913691
+    "updatedAt": "2026-12-22T22:27:36+05:00",
+    "size": 913686
+  },
+  {
+    "name": "5th Semester/Statistics/Lectures/Discrete_Distributions_Slides.pdf",
+    "createdAt": "2026-12-22T22:19:16+05:00",
+    "updatedAt": "2026-12-22T22:19:16+05:00",
+    "size": 431181
+  },
+  {
+    "name": "5th Semester/Statistics/Lectures/Inference_lect_1.pdf",
+    "createdAt": "2026-12-22T22:19:16+05:00",
+    "updatedAt": "2026-12-22T22:19:16+05:00",
+    "size": 849003
+  },
+  {
+    "name": "5th Semester/Statistics/Lectures/Inference_lecture_2.pdf",
+    "createdAt": "2026-12-22T22:19:16+05:00",
+    "updatedAt": "2026-12-22T22:19:16+05:00",
+    "size": 583427
+  },
+  {
+    "name": "5th Semester/Statistics/Lectures/inference_ecture_3___4.pdf",
+    "createdAt": "2026-12-22T22:19:16+05:00",
+    "updatedAt": "2026-12-22T22:19:16+05:00",
+    "size": 622790
+  },
+  {
+    "name": "5th Semester/DAA/Terminal/10-Design_and_Analysis_of_Algorithms-CSC301_Terminal.pdf",
+    "createdAt": "2026-12-22T22:21:16+05:00",
+    "updatedAt": "2026-12-22T22:21:16+05:00",
+    "size": 398743
+  },
+  {
+    "name": "5th Semester/DAA/Terminal/DAA_Terminal_Pattern_Weightage.pdf",
+    "createdAt": "2026-12-22T22:22:44+05:00",
+    "updatedAt": "2026-12-22T22:22:44+05:00",
+    "size": 33624
   }
 ]
