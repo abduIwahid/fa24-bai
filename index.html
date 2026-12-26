@@ -11,18 +11,14 @@
     <meta property="og:title" content="FA24-BAI Study Hub — 5th Semester AI Resources">
     <meta property="og:description" content="Syllabi, CDFs, lab manuals, lectures and notes for the FA24-BAI (5th Semester AI) cohort, with an integrated AI study companion.">
     <meta property="og:url" content="https://fa24-bai.vercel.app/">
-    <meta property="og:image" content="https://fa24-bai.vercel.app/og-card.jpg">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="FA24-BAI Study Hub — 5th Semester AI Resources">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="https://fa24-bai.vercel.app/logo.png">
+    <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="FA24-BAI Study Hub — 5th Semester AI Resources">
     <meta name="twitter:description" content="Syllabi, CDFs, lab manuals, lectures and notes for the FA24-BAI (5th Semester AI) cohort, with an integrated AI study companion.">
-    <meta name="twitter:image" content="https://fa24-bai.vercel.app/og-card.jpg">
+    <meta name="twitter:image" content="https://fa24-bai.vercel.app/logo.png">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="alternate icon" href="logo.png" type="image/png">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="logo.png">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#004741">
     <script>
@@ -41,21 +37,20 @@
     <noscript><style>body { opacity: 1 !important; }</style></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=65">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=21">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <meta name="google-site-verification" content="V9W5eQmNGsddSR0k1tUxfbeawcnBWbiBXadOwRLmBoE" />
 </head>
 
 <body>
-    <a class="skip-link" href="#mainContent">Skip to content</a>
-    <div class="scroll-progress" id="scrollProgress"></div>
-    <div class="container" id="mainContent">
+    <div class="container">
         <div class="header">
             <div class="header-left" style="cursor: pointer;" onclick="window.scrollToHome();" title="Go to Home">
-                <img src="logo-full.svg" alt="FA24-BAI Logo" class="app-logo" aria-label="Application Logo">
-                <span class="site-wordmark" aria-hidden="true"><span class="wm-line">STUDY</span><span class="wm-line">HUB</span></span>
-                <h1 class="sr-only">Study Hub - FA24 BAI</h1>
+                <img src="logo.png" alt="FA24-BAI Logo" class="app-logo" aria-label="Application Logo">
+                <div class="header-text">
+                    <h1>Study Hub</h1>
+                    <p class="header-subtitle">Your Learning Companion</p>
+                </div>
             </div>
             <div class="header-menu" id="headerMenu">
                 <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
@@ -65,8 +60,14 @@
                 <a href="#" class="menu-item" id="navCourses" onclick="window.scrollToCourses(); return false;" aria-label="Browse courses">
                     <i class="bi bi-journal-bookmark-fill"></i><span>Courses</span>
                 </a>
+                <a href="#/bookmarks" class="menu-item" id="navBookmarks" onclick="window.openBookmarks(); return false;" aria-label="View saved materials">
+                    <i class="bi bi-star-fill"></i><span>Saved</span>
+                </a>
                 <div class="menu-divider"></div>
-                                <button id="adminLoginBtn" class="menu-item menu-admin" aria-label="Admin Login">
+                <div id="adminWelcome" class="admin-welcome" role="status" aria-live="polite" style="display:none;">
+                    Welcome Admin, Abdul Wahid!
+                </div>
+                <button id="adminLoginBtn" class="menu-item menu-admin" aria-label="Admin Login">
                     <i class="bi bi-box-arrow-in-right"></i><span>Admin Login</span>
                 </button>
                 <button id="adminLogoutBtn" class="menu-item menu-admin" style="display:none;" aria-label="Admin Logout">
@@ -122,34 +123,6 @@
         </div>
     </div>
 
-    <div class="modal-overlay" id="downloadConfirmModal">
-        <div class="modal-content confirm-modal" style="height: auto; max-height: none; max-width: 420px; width: 100%; margin: auto;">
-            <div class="modal-header">
-                <h3 id="dlConfirmTitle">Download File</h3>
-                <button class="close-btn" id="dlConfirmClose" aria-label="Close">&times;</button>
-            </div>
-            <div class="modal-body" style="gap: 0.9rem; flex: none; padding: 1.25rem 1.5rem 1.5rem;">
-                <p style="margin: 0; color: #666; font-size: 0.92rem;" id="dlConfirmText">Do you want to download this file?</p>
-                <p class="dl-file-name" id="dlConfirmName" style="margin: 0; font-weight: 600; word-break: break-word;"></p>
-                <div class="dl-confirm-actions" style="display: flex; flex-direction: row; flex-wrap: nowrap; gap: 0.75rem; justify-content: stretch; width: 100%; margin-top: 0.25rem;">
-                    <button type="button" class="dl-btn dl-btn-cancel" id="dlConfirmCancel" style="flex: 1 1 0; width: auto; min-height: 44px; background: transparent; background-color: transparent; color: var(--text-color); border: 1px solid var(--border-color); border-radius: 6px; font-weight: 600; cursor: pointer;">No, Cancel</button>
-                    <button type="button" class="dl-btn dl-btn-confirm" id="dlConfirmYes" style="flex: 1 1 0; width: auto; min-height: 44px; background: var(--accent); background-color: var(--accent); color: #fff; border: 1px solid var(--accent); border-radius: 6px; font-weight: 600; cursor: pointer;"><i class="bi bi-download"></i> Yes, Download</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="dlProgress" style="display: none; position: fixed; left: 50%; transform: translateX(-50%); bottom: 18px; z-index: 1200; width: calc(100% - 32px); max-width: 430px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.22); padding: 14px 16px;">
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
-            <div id="dlProgressName" style="font-weight: 600; font-size: 0.9rem; color: var(--text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">File</div>
-            <button type="button" id="dlProgressCancel" style="width: auto; min-height: 32px; padding: 2px 10px; background: transparent; background-color: transparent; color: #dc2626; border: 1px solid var(--border-color); border-radius: 6px; font-weight: 600; cursor: pointer; flex-shrink: 0;">Cancel</button>
-        </div>
-        <div style="height: 8px; background: var(--border-color); border-radius: 99px; overflow: hidden; margin-top: 10px;">
-            <div id="dlProgressBar" style="height: 100%; width: 0%; background: var(--accent); border-radius: 99px; transition: width 0.15s linear;"></div>
-        </div>
-        <div id="dlProgressMeta" style="margin-top: 8px; font-size: 0.8rem; color: #666;">Starting…</div>
-    </div>
-
         <div class="upload-section" id="uploadSection" style="display: none;">
             <div class="upload-head">
                 <span class="upload-head-icon"><i class="bi bi-cloud-arrow-up-fill"></i></span>
@@ -176,11 +149,10 @@
         <!-- Landing Page View (Home) -->
         <section id="landingSection" class="view-section">
             <div class="landing-hero">
-              <div class="hero-text">
                 <div class="hero-badge">
                     <i class="bi bi-mortarboard-fill"></i> FA24-BAI Academic Portal
                 </div>
-                <h2 class="hero-title">Study Hub - FA24 BAI</h2>
+                <h2 class="hero-title">Your Centralized Study Hub</h2>
                 <p class="hero-desc">
                     Access course syllabi, lab manuals, CDFs, and lecture materials for the 5th Semester Artificial Intelligence cohort, powered by an integrated AI study companion.
                 </p>
@@ -199,42 +171,6 @@
                         <i class="bi bi-funnel"></i> Browse All Materials
                     </button>
                 </div>
-              </div>
-              <div class="hero-book-wrap">
-                <div class="hero-book" aria-hidden="true">
-                    <div class="book3d" id="heroBook"><div class="book-float">
-                    <svg viewBox="0 0 360 420" fill="none" style="width:100%;height:auto;display:block">
-                        <path d="M78 46h216a14 14 0 0 1 14 14v300a14 14 0 0 1-14 14H78z" fill="#fdfaf1"/>
-                        <path d="M308 60v300M300 60v300M292 60v300" stroke="rgba(0,71,65,.14)" stroke-width="3"/>
-                        <path d="M52 30h228a16 16 0 0 1 16 16v308a16 16 0 0 1-16 16H52z" fill="#004741"/>
-                        <path d="M52 30v340" stroke="rgba(0,0,0,.35)" stroke-width="10"/>
-                        <path d="M74 30v340" stroke="rgba(253,250,241,.18)" stroke-width="3"/>
-                        <rect x="96" y="66" width="164" height="268" rx="8" stroke="#c98a2d" stroke-width="3" fill="none"/>
-                        <g transform="translate(128,118)">
-                            <path d="M50 0 100 22 50 44 0 22z" fill="#c98a2d"/>
-                            <path d="M24 34v16c0 7 12 12 26 12s26-5 26-12V34L50 44z" fill="#fdfaf1"/>
-                            <path d="M100 22v22" stroke="#c98a2d" stroke-width="4" stroke-linecap="round"/>
-                            <circle cx="100" cy="50" r="5" fill="#c98a2d"/>
-                        </g>
-                        <text x="178" y="232" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="34" fill="#fdfaf1">Study</text>
-                        <text x="178" y="270" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="34" fill="#fdfaf1">Hub</text>
-                        <rect x="138" y="288" width="80" height="3" fill="#c98a2d"/>
-                        <text x="178" y="314" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="13" letter-spacing="3" fill="rgba(253,250,241,.75)">FA24-BAI</text>
-                        <path d="M248 30v86l-14-12-14 12V30z" fill="#8a1538"/>
-                    </svg>
-                    </div></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="hub-qa-card">
-                <h3><i class="bi bi-chat-dots-fill"></i> Ask the Hub</h3>
-                <p>Ask anything from your course materials — the AI answers from the actual lecture files and names its sources.</p>
-                <div class="hub-qa-row">
-                    <input type="text" id="hubQaInput" placeholder="e.g. What is a deadlock? Explain the master theorem..." autocomplete="off">
-                    <button type="button" class="action-btn hub-qa-btn" id="hubQaBtn"><i class="bi bi-stars"></i> Ask</button>
-                </div>
-                <div class="hub-qa-result" id="hubQaResult" style="display:none;"></div>
             </div>
 
             <div id="countdownContainer" style="display: none;"></div>
@@ -282,9 +218,6 @@
                 </button>
             </div>
 
-
-            <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>PROGRAMMING FOR AI</span><b>✦</b><span>ALGORITHMS</span><b>✦</b><span>KNOWLEDGE REPRESENTATION</span><b>✦</b><span>OPERATING SYSTEMS</span><b>✦</b><span>WEB TECHNOLOGIES</span><b>✦</b><span>STATISTICS</span><b>✦</b><span>AI SUMMARIES</span><b>✦</b><span>QUIZZES</span><b>✦</b><span>VIVA QUESTIONS</span><b>✦</b><span>CLASS NOTICES</span><b>✦</b><span>PROGRAMMING FOR AI</span><b>✦</b><span>ALGORITHMS</span><b>✦</b><span>KNOWLEDGE REPRESENTATION</span><b>✦</b><span>OPERATING SYSTEMS</span><b>✦</b><span>WEB TECHNOLOGIES</span><b>✦</b><span>STATISTICS</span><b>✦</b><span>AI SUMMARIES</span><b>✦</b><span>QUIZZES</span><b>✦</b><span>VIVA QUESTIONS</span><b>✦</b><span>CLASS NOTICES</span><b>✦</b></div></div>
-
             <div class="landing-section-header">
                 <h3>Semester Courses</h3>
                 <button type="button" class="view-all-link" onclick="window.scrollToCourses();">View All Courses &rarr;</button>
@@ -293,6 +226,15 @@
                 <!-- Courses preview loaded dynamically -->
             </div>
 
+            <div id="recentlyAddedContainer" style="display: none; margin-top: 2rem;">
+                <h3 class="section-title"><i class="bi bi-stars"></i> Recently Added</h3>
+                <div class="resources-list" id="recentlyAddedList"></div>
+            </div>
+
+            <div id="mostDownloadedContainer" style="display: none; margin-top: 2rem;">
+                <h3 class="section-title"><i class="bi bi-fire"></i> Most Downloaded</h3>
+                <div class="resources-list" id="mostDownloadedList"></div>
+            </div>
 
             <div id="quickAccessContainer" style="display: none; margin-top: 2rem;">
                 <h3 class="section-title">Recently Viewed</h3>
@@ -353,42 +295,12 @@
         </section>
 
         <footer class="site-footer">
-            <div class="footer-grid">
-                <div>
-                    <h2>Let’s study <em>smarter</em> together</h2>
-                    <p class="news-label">Search the hub for any file</p>
-                    <form class="footer-pill" id="footerSearchForm">
-                        <input type="search" id="footerSearchInput" placeholder="Search courses, manuals, CDFs…" aria-label="Search the hub">
-                        <button type="submit" aria-label="Search"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
-                    </form>
-                </div>
-                <div class="footer-cols">
-                    <div>
-                        <h3>SITEMAP</h3>
-                        <ul>
-                            <li><a href="#/">Home</a></li>
-                            <li><a href="#/courses">Courses</a></li>
-                            <li><a href="#/">Ask the Hub</a></li>
-                            <li><a href="#/bookmarks">Saved Files</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3>CONNECT</h3>
-                        <ul>
-                            <li><a href="https://github.com/abduIwahid/fa24-bai" target="_blank" rel="noopener">GitHub</a></li>
-                            <li><a href="terms.html">Terms &amp; Conditions</a></li>
-                            <li><a href="privacy.html">Privacy Policy</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="wordmark-band">
-                <div class="footer-wordmark" id="footerWordmark" aria-hidden="true"></div>
-            </div>
-            <div class="footer-bottom">
-                <span>© 2026 FA24-BAI Study Hub · Built by <a class="footer-credit" href="https://github.com/abduIwahid" target="_blank" rel="noopener">Abdul Wahid</a></span>
+            <nav class="sf-links" aria-label="Footer">
+                <a href="terms.html">Terms &amp; Conditions</a>
+                <span class="sf-dot" aria-hidden="true">·</span>
                 <a href="privacy.html">Privacy Policy</a>
-            </div>
+            </nav>
+            <p class="sf-star"><a href="https://github.com/abduIwahid/fa24-bai" target="_blank" rel="noopener">Found this hub helpful? Give it a <i class="bi bi-star-fill" aria-hidden="true"></i> on GitHub — it keeps the project going.</a></p>
         </footer>
 
     </div>
@@ -465,8 +377,7 @@
         </div>
     </div>
 
-
-<script src="js/script.js?v=35"></script>
+<script src="js/script.js?v=15"></script>
 </body>
 
 </html>
