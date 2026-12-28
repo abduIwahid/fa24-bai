@@ -969,10 +969,10 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.style.overflow = 'hidden';
     };
 
-    document.getElementById('dlConfirmCancel').addEventListener('click', closeDownloadConfirm);
-    document.getElementById('dlConfirmClose').addEventListener('click', closeDownloadConfirm);
-    dlModal.addEventListener('click', (e) => { if (e.target === dlModal) closeDownloadConfirm(); });
-    dlYesBtn.addEventListener('click', async () => {
+    document.getElementById('dlConfirmCancel')?.addEventListener('click', closeDownloadConfirm);
+    document.getElementById('dlConfirmClose')?.addEventListener('click', closeDownloadConfirm);
+    dlModal?.addEventListener('click', (e) => { if (e.target === dlModal) closeDownloadConfirm(); });
+    dlYesBtn?.addEventListener('click', async () => {
         const action = dlPendingAction;
         closeDownloadConfirm();
         if (action) {

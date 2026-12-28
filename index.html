@@ -377,7 +377,17 @@
         </div>
     </div>
 
-<script src="js/script.js?v=15"></script>
+
+<div id="downloadConfirmModal" class="modal"><div class="modal-content confirm-modal">
+<button id="dlConfirmClose" class="close-btn" aria-label="Close">&times;</button>
+<h2 id="dlConfirmTitle">Download</h2><p id="dlConfirmText"></p><p id="dlConfirmName" class="dl-file-name"></p>
+<div class="dl-confirm-actions"><button id="dlConfirmCancel" class="dl-btn dl-btn-cancel">No</button><button id="dlConfirmYes" class="dl-btn dl-btn-confirm">Yes, Download</button></div>
+</div></div>
+<div id="dlProgress" style="display:none;position:fixed;bottom:20px;right:20px;z-index:2000;background:var(--card-bg,#fff);border:1px solid var(--border-color,#ccc);border-radius:10px;padding:1rem;max-width:320px;box-shadow:0 8px 30px rgba(0,0,0,.2)">
+<p id="dlProgressName" class="dl-file-name"></p>
+<div style="height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden"><div id="dlProgressBar" style="height:100%;width:0;background:var(--accent,#00695c)"></div></div>
+<p id="dlProgressMeta"></p><button id="dlProgressCancel" class="dl-btn dl-btn-cancel">Cancel</button></div>
+<script src="js/script.js?v=16"></script>
 </body>
 
 </html>
