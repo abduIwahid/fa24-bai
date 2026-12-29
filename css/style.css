@@ -3906,3 +3906,6 @@ body{padding-bottom:0 !important}
     .hub-qa-row input{flex:0 0 auto !important;height:52px !important;min-height:52px !important;width:100%}
     .hub-qa-btn{width:100%}
 }
+
+#downloadConfirmModal{display:none}
+#downloadConfirmModal.active{display:flex}
