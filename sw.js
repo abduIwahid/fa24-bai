@@ -8,13 +8,13 @@
 //     fallback, so previously opened files stay readable offline
 //   - /api/* : network only, never cached (live data + admin actions)
 
-const CACHE_NAME = 'fa24bai-shell-v30';
+const CACHE_NAME = 'fa24bai-shell-v64';
 const SHELL_ASSETS = [
     '/',
     '/index.html',
-    '/css/style.css?v=22',
-    '/js/script.js?v=16',
-    '/logo.png',
+    '/css/style.css?v=44',
+    '/js/script.js?v=29',
+    '/logo-full.svg',
     '/favicon.svg',
     '/manifest.json',
     '/404.html'
@@ -23,7 +23,7 @@ const SHELL_ASSETS = [
 self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(CACHE_NAME)
-            .then((cache) => Promise.allSettled(SHELL_ASSETS.map((a) => cache.add(a))))
+            .then((cache) => cache.addAll(SHELL_ASSETS))
             .then(() => self.skipWaiting())
             .catch(() => { /* precache is best-effort */ })
     );
