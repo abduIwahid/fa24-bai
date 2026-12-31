@@ -3903,3 +3903,7 @@ body{padding-bottom:0 !important}
 
 #downloadConfirmModal{display:none}
 #downloadConfirmModal.active{display:flex}
+
+/* Route swaps replace a long view with a shorter one; scroll anchoring
+   would otherwise keep the old scroll offset and land on the footer. */
+html, body { overflow-anchor: none; }

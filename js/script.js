@@ -165,7 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
-    const applyRoute = () => {
+    const applyRoute = (scrollTop = false) => {
         const route = parseRoute();
         pendingHighlight = null;
 
@@ -206,6 +206,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         renderCurrentTab();
 
+        // Instant (never smooth) top-scroll on a route change: swapping a
+        // long view for a shorter one while a smooth scroll is running
+        // clamps the scroll position to the new page bottom, leaving the
+        // user staring at the footer with the new view above the viewport
+        // (reported 2026-12-31: Courses opened as a blank green footer
+        // screen until refresh). Deep-link highlights keep their target.
+        if (scrollTop && !pendingHighlight) {
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        }
+
         if (pendingHighlight) {
             setTimeout(() => highlightPending(), 90);
         }
@@ -225,13 +235,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const goTo = (hash) => {
         if (window.location.hash === hash) {
-            applyRoute();
+            applyRoute(true);
         } else {
             window.location.hash = hash; // hashchange handler applies it
         }
     };
 
-    window.addEventListener('hashchange', applyRoute);
+    window.addEventListener('hashchange', () => applyRoute(true));
 
     // Backwards-compatible shim for any lingering switchTab callers
     const switchTab = (tabName) => {
@@ -244,12 +254,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.scrollToHome = () => {
         goTo('#/');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     window.focusSearch = () => {
         goTo('#/search');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
         setTimeout(() => {
             const inputEl = document.getElementById('searchInput');
             if (inputEl) {
@@ -267,7 +275,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const query = landingInput ? landingInput.value.trim() : '';
         if (query) saveRecentSearch(query);
         goTo('#/search' + (query ? '?q=' + encodeURIComponent(query) : ''));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     const landingSearchInput = document.getElementById('landingSearchInput');
@@ -282,12 +289,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.scrollToCourses = () => {
         goTo('#/courses');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     window.openBookmarks = () => {
         goTo('#/bookmarks');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     window.openUploadPanel = async () => {
@@ -1555,7 +1560,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.openCourseFromLanding = (code, name) => {
         goTo('#/course/' + encodeURIComponent(code));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     window.openFolder = (folderName, courseCode = null, courseName = null) => {
