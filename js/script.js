@@ -165,6 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     const applyRoute = (scrollTop = false) => {
         const route = parseRoute();
         pendingHighlight = null;
@@ -213,7 +214,15 @@ document.addEventListener("DOMContentLoaded", () => {
         // (reported 2026-12-31: Courses opened as a blank green footer
         // screen until refresh). Deep-link highlights keep their target.
         if (scrollTop && !pendingHighlight) {
-            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            // Plain scrollTo(0,0): behavior:'instant' is ignored by
+            // older Safari. Repeat next frame + after layout settles
+            // so iOS momentum scrolling cannot drag the shorter new
+            // view back down to the footer.
+            const toTop = () => { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; };
+            toTop();
+            requestAnimationFrame(toTop);
+            setTimeout(toTop, 60);
+            setTimeout(toTop, 180);
         }
 
         if (pendingHighlight) {

@@ -3907,3 +3907,34 @@ body{padding-bottom:0 !important}
 /* Route swaps replace a long view with a shorter one; scroll anchoring
    would otherwise keep the old scroll offset and land on the footer. */
 html, body { overflow-anchor: none; }
+
+/* ===== Footer green-band repaint fix (2026-12-31) =====
+   The old full-bleed used box-shadow:0 0 0 100vmax + clip-path.
+   On iOS Safari that mega-shadow is not repainted when a hash-route
+   swap shrinks the page: the green shadow stays painted over the
+   whole viewport (blank green screen, footer text at the bottom)
+   until a refresh. Replace it with an absolutely-positioned band
+   that only extends sideways and repaints with the footer. */
+.site-footer{
+    box-shadow:none !important;
+    clip-path:none !important;
+    position:relative;
+    isolation:isolate;
+    background:transparent !important;
+}
+.site-footer::before{
+    content:"";
+    position:absolute;
+    top:0;bottom:0;
+    left:calc(50% - 50vw);
+    right:calc(50% - 50vw);
+    background:#004741;
+    z-index:-1;
+}
+.marquee{box-shadow:none !important;clip-path:none !important;position:relative;isolation:isolate}
+.marquee::before{
+    content:"";position:absolute;top:0;bottom:0;
+    left:calc(50% - 50vw);right:calc(50% - 50vw);
+    background:linear-gradient(90deg,#00332e,#004741 50%,#00332e);
+    z-index:-1;
+}

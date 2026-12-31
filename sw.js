@@ -8,12 +8,12 @@
 //     fallback, so previously opened files stay readable offline
 //   - /api/* : network only, never cached (live data + admin actions)
 
-const CACHE_NAME = 'fa24bai-shell-v65';
+const CACHE_NAME = 'fa24bai-shell-v66';
 const SHELL_ASSETS = [
     '/',
     '/index.html',
-    '/css/style.css?v=66',
-    '/js/script.js?v=35',
+    '/css/style.css?v=67',
+    '/js/script.js?v=36',
     '/logo-full.svg',
     '/favicon.svg',
     '/manifest.json',
@@ -77,7 +77,23 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // Static assets: stale-while-revalidate
+    // CSS/JS: network-first (fresh code wins after a deploy; the
+    // cache is only the offline fallback). Other static assets:
+    // stale-while-revalidate.
+    if (/\.(css|js)$/i.test(url.pathname)) {
+        event.respondWith(
+            fetch(request)
+                .then((response) => {
+                    if (response && response.ok) {
+                        const copy = response.clone();
+                        caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+                    }
+                    return response;
+                })
+                .catch(() => caches.match(request))
+        );
+        return;
+    }
     event.respondWith(
         caches.match(request).then((cached) => {
             const network = fetch(request)
